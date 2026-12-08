@@ -27,17 +27,17 @@ export default function Navbar() {
           >
             <div className="w-12 h-12 bg-white flex items-center justify-center overflow-hidden">
               <img
-                src="/offical_logo.jpeg"
-                alt="Goju Ryu Okinawa Logo"
+                src="/offical_logo.png"
+                alt="KarateSphere Logo"
                 className="w-full h-full object-contain"
               />
             </div>
             <div className="leading-tight">
               <h1 className="text-lg sm:text-xl font-bold tracking-wide">
-                GOJU RYU
+                KarateSphere
               </h1>
               <p className="text-xs sm:text-sm tracking-[0.2em] text-gray-300">
-                OKINAWA
+                Mastery
               </p>
             </div>
           </NavLink>

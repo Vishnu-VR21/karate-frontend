@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import officialLogo from "/offical_logo.jpeg";
+import officialLogo from "/offical_logo.png";
 import axios from "axios";
 import { toast } from "sonner";
 import config from "../../utlis/config";
@@ -129,14 +129,14 @@ export default function AdminLogin() {
 
               <img
                 src={officialLogo}
-                alt="Goju Ryu Okinawa"
+                alt="KarateSphere"
                 className="relative w-full h-full object-contain"
               />
             </div>
           </div>
 
           <h2 className="text-xs tracking-[0.35em] uppercase text-[#a92129] font-semibold mb-3">
-            Goju Ryu Okinawa
+            KarateSphere
           </h2>
 
           <h1 className="font-serif text-5xl sm:text-6xl leading-[0.9]">
@@ -150,7 +150,7 @@ export default function AdminLogin() {
           </p>
 
           <p className="mt-5 text-sm sm:text-base text-[#181715]/55 leading-7">
-            Sign in to access the Goju Ryu Okinawa administration panel.
+            Sign in to access the KarateSphere administration panel.
           </p>
         </motion.div>
 

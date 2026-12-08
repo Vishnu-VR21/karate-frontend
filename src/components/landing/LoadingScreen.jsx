@@ -11,11 +11,8 @@ export default function LoadingScreen() {
           </div>
         </div>
         <h1 className="mt-6 text-xl sm:text-2xl font-bold tracking-[0.25em]">
-          GOJU RYU
+          KarateSphere
         </h1>
-        <p className="mt-1 text-xs sm:text-sm tracking-[0.45em] text-gray-400">
-          OKINAWA
-        </p>
         <div className="mt-7 w-40 h-0.5 bg-gray-800 overflow-hidden">
           <div className="loading-line h-full bg-white" />
         </div>

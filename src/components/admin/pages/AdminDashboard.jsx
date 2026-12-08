@@ -5,7 +5,7 @@ export default function AdminDashboard() {
     <div className="flex min-h-full items-center justify-center">
       <div className="text-center">
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.35em] text-[#a92129]">
-          Goju Ryu Okinawa
+          KarateSphere
         </p>
         <h1 className="font-serif text-4xl text-[#181715] sm:text-5xl">
           Welcome to the

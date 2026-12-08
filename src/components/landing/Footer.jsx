@@ -22,15 +22,15 @@ export default function Footer() {
             <div className="flex items-center gap-3 mb-5">
               <div className="w-12 h-12 bg-white flex items-center justify-center">
                 <img
-                  src="/offical_logo.jpeg"
-                  alt="Goju Ryu Okinawa Logo"
+                  src="/offical_logo.png"
+                  alt="KarateSphere Logo"
                   className="w-full h-full object-contain"
                 />
               </div>
               <div>
-                <h2 className="font-bold tracking-wide">GOJU RYU</h2>
+                <h2 className="font-bold tracking-wide">KarateSphere</h2>
                 <p className="text-xs tracking-[0.2em] text-gray-400">
-                  OKINAWA
+                  Mastery
                 </p>
               </div>
             </div>
@@ -62,11 +62,11 @@ export default function Footer() {
             <div className="space-y-4 text-sm text-gray-400">
               <p>
                 <span className="block text-white mb-1">Address</span>
-                Goju Ryu Okinawa
+                KarateSphere
               </p>
               <p>
                 <span className="block text-white mb-1">Email</span>
-                info@gojuryuokinawa.com
+                info@KarateSphere.com
               </p>
               <p>
                 <span className="block text-white mb-1">Phone</span>
@@ -115,7 +115,7 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-gray-500 text-xs sm:text-sm text-center sm:text-left">
-              © {new Date().getFullYear()} Goju Ryu Okinawa. All rights
+              © {new Date().getFullYear()} KarateSphere. All rights
               reserved.
             </p>
           </div>

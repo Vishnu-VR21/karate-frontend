@@ -44,17 +44,17 @@ export default function AdminNavbar({ toggleSidebar, sidebarOpen }) {
           >
             <div className="h-11 w-11 sm:h-12 sm:w-12 bg-white border border-[#181715]/10 flex items-center justify-center overflow-hidden">
               <img
-                src="/offical_logo.jpeg"
-                alt="Goju Ryu Okinawa Logo"
+                src="/offical_logo.png"
+                alt="KarateSphere Logo"
                 className="w-full h-full object-contain"
               />
             </div>
             <div className="leading-tight">
               <h1 className="text-lg sm:text-xl font-bold tracking-wide text-black">
-                GOJU RYU
+                Karate
               </h1>
               <p className="text-[10px] sm:text-xs tracking-[0.2em] text-[#a92129] font-semibold">
-                OKINAWA
+                Sphere
               </p>
             </div>
           </div>
