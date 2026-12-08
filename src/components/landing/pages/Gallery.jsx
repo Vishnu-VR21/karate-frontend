@@ -5,10 +5,16 @@ import config from "../../../utlis/config";
 import { toast } from "sonner";
 
 function GalleryImage({ image }) {
-  if (image) {
+  const imageUrl = image
+    ? image.startsWith("http")
+      ? image
+      : `${config.imgurl}${image}`
+    : "";
+
+  if (imageUrl) {
     return (
       <img
-        src={`${config.imgurl}${image}`}
+        src={imageUrl}
         alt="Gallery"
         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
       />

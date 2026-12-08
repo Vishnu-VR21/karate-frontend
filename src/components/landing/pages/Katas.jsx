@@ -10,7 +10,7 @@ function KataImage({ image, name }) {
   if (image) {
     return (
       <img
-        src={image ? `${config.imgurl}${image}` : ""}
+        src={image}
         alt={name}
         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
       />

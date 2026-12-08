@@ -14,10 +14,16 @@ const truncateDescription = (description, maxLength = 120) => {
 };
 
 function MemberImage({ image, name }) {
-  if (image) {
+  const imageUrl = image
+    ? image.startsWith("http")
+      ? image
+      : `${config.imgurl}${image}`
+    : "";
+
+  if (imageUrl) {
     return (
       <img
-        src={`${config.imgurl}${image}`}
+        src={imageUrl}
         alt={name}
         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
       />

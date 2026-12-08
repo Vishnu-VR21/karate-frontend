@@ -7,10 +7,16 @@ import config from "../../../utlis/config";
 import { toast } from "sonner";
 
 function AffiliationImage({ image, name }) {
-  if (image) {
+  const imageUrl = image
+    ? image.startsWith("http")
+      ? image
+      : `${config.imgurl}${image}`
+    : "";
+
+  if (imageUrl) {
     return (
       <img
-        src={`${config.imgurl}${image}`}
+        src={imageUrl}
         alt={name}
         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
       />
@@ -155,10 +161,7 @@ export default function Affiliation() {
                   className="group bg-[#e9e2d5] overflow-hidden"
                 >
                   <div className="aspect-4/3 overflow-hidden">
-                    <AffiliationImage
-                      image={item.image}
-                      name={item.name}
-                    />
+                    <AffiliationImage image={item.image} name={item.name} />
                   </div>
                   <div className="p-7 sm:p-8">
                     <div className="flex items-center justify-between gap-4">
@@ -169,9 +172,7 @@ export default function Affiliation() {
                         {String(index + 1).padStart(2, "0")}
                       </span>
                     </div>
-                    <h3 className="font-serif text-3xl mt-5">
-                      {item.name}
-                    </h3>
+                    <h3 className="font-serif text-3xl mt-5">{item.name}</h3>
                     <p className="mt-4 text-sm leading-7 text-[#181715]/60">
                       {truncateDescription(item.description)}
                     </p>
