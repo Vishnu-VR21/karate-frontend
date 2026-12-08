@@ -26,6 +26,12 @@ export default function ManageMembers() {
 
   const entriesPerPage = 10;
 
+  const getImageUrl = (image) => {
+    if (!image) return "/placeholder-icon.png";
+
+    return image.startsWith("http") ? image : `${config.imgurl}${image}`;
+  };
+
   const fetchMembers = async () => {
     try {
       setLoading(true);
@@ -78,9 +84,7 @@ export default function ManageMembers() {
     setEditRole(member.role || "");
     setEditDescription(member.description || "");
     setEditImage(null);
-    setEditImagePreview(
-      member.image ? `${config.imgurl}${member.image}` : "/placeholder-icon.png",
-    );
+    setEditImagePreview(getImageUrl(member.image));
   };
 
   const closeModal = () => {
@@ -335,11 +339,7 @@ export default function ManageMembers() {
                       <div className="flex items-center gap-4">
                         <div className="h-16 w-20 shrink-0 overflow-hidden border border-[#181715]/10 bg-white">
                           <img
-                            src={
-                              member.image
-                                ? `${config.imgurl}${member.image}`
-                                : "/placeholder-icon.png"
-                            }
+                            src={getImageUrl(member.image)}
                             alt={member.name || "Member"}
                             className="h-full w-full object-contain"
                           />

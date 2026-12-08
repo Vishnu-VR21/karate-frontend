@@ -23,6 +23,12 @@ export default function ManageAffiliation() {
 
   const entriesPerPage = 10;
 
+  const getImageUrl = (image) => {
+    if (!image) return "/placeholder-icon.png";
+
+    return image.startsWith("http") ? image : `${config.imgurl}${image}`;
+  };
+
   const fetchAffiliations = async () => {
     try {
       setLoading(true);
@@ -69,11 +75,7 @@ export default function ManageAffiliation() {
     setSelectedAffiliation(affiliation);
     setEditName(affiliation.name || "");
     setEditImage(null);
-    setEditImagePreview(
-      affiliation.image
-        ? `${config.imgurl}${affiliation.image}`
-        : "/placeholder-icon.png",
-    );
+    setEditImagePreview(getImageUrl(affiliation.image));
   };
 
   const closeEditModal = () => {
@@ -290,11 +292,7 @@ export default function ManageAffiliation() {
                       <div className="flex items-center gap-4">
                         <div className="h-16 w-20 shrink-0 overflow-hidden border border-[#181715]/10 bg-white">
                           <img
-                            src={
-                              affiliation.image
-                                ? `${config.imgurl}${affiliation.image}`
-                                : "/placeholder-icon.png"
-                            }
+                            src={getImageUrl(affiliation.image)}
                             alt={affiliation.name || "Affiliation"}
                             className="h-full w-full object-contain"
                           />

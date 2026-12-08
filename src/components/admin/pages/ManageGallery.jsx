@@ -23,6 +23,12 @@ export default function ManageGallery() {
 
   const entriesPerPage = 10;
 
+  const getImageUrl = (image) => {
+    if (!image) return "/placeholder-icon.png";
+
+    return image.startsWith("http") ? image : `${config.imgurl}${image}`;
+  };
+
   const fetchGallery = async () => {
     try {
       setLoading(true);
@@ -66,8 +72,7 @@ export default function ManageGallery() {
     setSelectedGallery(item);
     setEditName(item.name || "");
     setEditImage(null);
-    setEditImagePreview(
-      item.image ? `${config.imgurl}${item.image}` : "/placeholder-icon.png",
+    setEditImagePreview(getImageUrl(item.image)
     );
   };
 
@@ -282,11 +287,7 @@ export default function ManageGallery() {
                       <div className="flex items-center gap-4">
                         <div className="h-16 w-20 shrink-0 overflow-hidden border border-[#181715]/10 bg-white">
                           <img
-                            src={
-                              item.image
-                                ? `${config.imgurl}${item.image}`
-                                : "/placeholder-icon.png"
-                            }
+                            src={getImageUrl(item.image)}
                             alt={item.name || "Gallery"}
                             className="h-full w-full object-contain"
                           />

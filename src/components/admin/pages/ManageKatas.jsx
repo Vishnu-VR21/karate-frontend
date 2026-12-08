@@ -23,6 +23,12 @@ export default function ManageKatas() {
 
   const entriesPerPage = 10;
 
+  const getImageUrl = (image) => {
+    if (!image) return "/placeholder-icon.png";
+
+    return image.startsWith("http") ? image : `${config.imgurl}${image}`;
+  };
+
   const fetchKatas = async () => {
     try {
       setLoading(true);
@@ -66,9 +72,7 @@ export default function ManageKatas() {
     setSelectedKata(kata);
     setEditName(kata.name || "");
     setEditImage(null);
-    setEditImagePreview(
-      kata.image ? `${config.imgurl}${kata.image}` : "/placeholder-icon.png",
-    );
+    setEditImagePreview(getImageUrl(kata.image));
   };
 
   const closeEditModal = () => {
@@ -272,11 +276,7 @@ export default function ManageKatas() {
                       <div className="flex items-center gap-4">
                         <div className="h-16 w-20 shrink-0 overflow-hidden border border-[#181715]/10 bg-white">
                           <img
-                            src={
-                              kata.image
-                                ? `${config.imgurl}${kata.image}`
-                                : "/placeholder-icon.png"
-                            }
+                            src={getImageUrl(kata.image)}
                             alt={kata.name || "Kata"}
                             className="h-full w-full object-contain"
                           />
